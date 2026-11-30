@@ -405,7 +405,8 @@ public class VentaDAO implements VentaInterface {
     @Override
     public double[] ingresosUtilidad(String desde, String hasta) {
         double[] r = new double[]{0, 0, 0};
-        String sql = "SELECT COALESCE(SUM(d.cantidad * d.precio_unitario),0) AS ingresos, "
+        String sql = "SELECT (SELECT COALESCE(SUM(v2.total),0) FROM venta v2 "
+                + "WHERE DATE(v2.fecha) BETWEEN ? AND ? AND v2.estado = 'VIGENTE') AS ingresos, "
                 + "COALESCE(SUM(d.cantidad * (d.precio_unitario - p.costo)),0) AS utilidad, "
                 + "COALESCE(SUM(d.cantidad),0) AS unidades "
                 + "FROM detalle_venta d "
@@ -416,6 +417,8 @@ public class VentaDAO implements VentaInterface {
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, desde);
             ps.setString(2, hasta);
+            ps.setString(3, desde);
+            ps.setString(4, hasta);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     r[0] = rs.getDouble("ingresos");
