@@ -848,6 +848,18 @@ a:hover {
     font-size: 0.8rem;
 }
 
+/* Tabla larga con scroll vertical y encabezado fijo (ventas). */
+.tabla-scroll {
+    max-height: 520px;
+    overflow-y: auto;
+}
+
+.tabla-scroll thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
 /* Formulario en 2 columnas para fichas largas (productos). */
 .formulario-grid {
     display: grid;

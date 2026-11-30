@@ -167,7 +167,7 @@
                 Exportar a PDF
             </a>
         </div>
-        <div class="envoltorio-tabla">
+        <div class="envoltorio-tabla tabla-scroll">
             <table class="tabla">
                 <thead>
                     <tr>
