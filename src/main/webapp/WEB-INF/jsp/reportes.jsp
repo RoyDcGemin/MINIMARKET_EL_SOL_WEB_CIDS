@@ -135,8 +135,13 @@
                 <button type="submit" class="btn btn-primario">Filtrar</button>
                 <!-- Apache POI: descarga el mismo reporte en Excel (.xlsx) -->
                 <a class="btn btn-secundario"
-                   href="${pageContext.request.contextPath}/reportes/excel?desde=${desde}&amp;hasta=${hasta}">
+                   href="${pageContext.request.contextPath}/reportes/excel?desde=${desde}&amp;hasta=${hasta}&amp;cajero=${idCajero}&amp;producto=${idProducto}">
                     Exportar a Excel (POI)
+                </a>
+                <!-- OpenPDF: descarga el reporte de indicadores en PDF -->
+                <a class="btn btn-secundario"
+                   href="${pageContext.request.contextPath}/reportes/pdf?desde=${desde}&amp;hasta=${hasta}&amp;cajero=${idCajero}&amp;producto=${idProducto}">
+                    Exportar a PDF
                 </a>
             </div>
         </form>
