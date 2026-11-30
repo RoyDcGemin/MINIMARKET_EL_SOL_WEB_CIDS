@@ -19,10 +19,10 @@
 
 <h1 class="titulo-pagina">Productos</h1>
 
-<section class="panel-lateral">
-    <div class="tarjeta">
+<section class="panel-lateral panel-lateral-ancho">
+    <div class="tarjeta tarjeta-bloque">
         <div class="fila-acciones">
-            <h2>Lista de productos</h2>
+            <span class="titulo-bloque">Lista de productos</span>
             <!-- CONSULTA con filtro (texto): codigo, nombre o descripcion -->
             <form action="${pageContext.request.contextPath}/productos" method="get" class="campo-buscador">
                 <input type="search" id="q" name="q" placeholder="Buscar por codigo, nombre o descripcion"
@@ -75,7 +75,7 @@
                             <td>
                                 <c:choose>
                                     <c:when test="${esAdmin}">
-                                        <div class="grupo-botones">
+                                        <div class="grupo-botones grupo-botones-compacto">
                                             <!-- Los datos viajan en atributos data-* escapados
                                                  con c:out: el nombre nunca se interpola dentro
                                                  de un onclick (evita romper el HTML con comillas). -->
@@ -123,8 +123,10 @@
     </div>
 
     <c:if test="${esAdmin}">
-    <div class="tarjeta">
-        <h2 id="titulo-formulario">Nuevo producto</h2>
+    <div class="tarjeta tarjeta-bloque">
+        <div class="cabecera-bloque">
+            <span class="titulo-bloque" id="titulo-formulario">Nuevo producto</span>
+        </div>
         <form action="${pageContext.request.contextPath}/productos" method="post" class="formulario" id="formulario-producto">
             <input type="hidden" name="accion" id="accion" value="agregar">
             <input type="hidden" name="id" id="id">
@@ -153,13 +155,13 @@
                 <!-- VALIDACION: RANGO numero mayor a 0 (cliente: min 0.01 / servidor: precio <= 0) -->
                 <label for="precio">Precio de venta (S/.)</label>
                 <input type="number" id="precio" name="precio" step="0.01" min="0.01" max="9999999.99" required
-                        placeholder="Ej.: 4.50">
+                       placeholder="Ej.: 4.50">
             </div>
             <div class="campo">
                 <!-- VALIDACION: RANGO numero no negativo (cliente: min 0 / servidor: costo < 0) -->
                 <label for="costo">Costo de compra (S/.)</label>
                 <input type="number" id="costo" name="costo" step="0.01" min="0" max="9999999.99" required
-                        placeholder="Ej.: 3.80">
+                       placeholder="Ej.: 3.80">
             </div>
             <div class="campo">
                 <!-- VALIDACION: RANGO entero >= 0 -->

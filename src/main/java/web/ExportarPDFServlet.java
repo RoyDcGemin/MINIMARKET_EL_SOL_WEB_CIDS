@@ -1,7 +1,9 @@
 package web;
 
+import controller.ProductoController;
 import controller.VentaController;
 import dto.VentaDTO;
+import modelo.Producto;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -13,50 +15,86 @@ import java.util.ArrayList;
 import reporte.ReportePDF;
 
 /**
- * Exporta el REPORTE DE INDICADORES a PDF (.pdf) usando OpenPDF.
+ * Exporta cada bloque de reportes a PDF (.pdf) usando OpenPDF.
  *
- * Ruta: {@code /reportes/pdf?desde=aaaa-mm-dd&hasta=aaaa-mm-dd&cajero=N&producto=N}
+ * Ruta: {@code /reportes/pdf?bloque=<indicadores|maxminpromedio|eliminados|ingresos|ventas>
+ *                    &desde=aaaa-mm-dd&hasta=aaaa-mm-dd&cajero=N&producto=N}
  *
- * Es el complemento PDF de {@link ExportarExcelServlet}: misma logica de
- * filtros e indicadores, salida en PDF en lugar de Excel. Solo accesible
- * para el perfil ADMIN (lo controla AuthFilter).
+ * El filtro de fechas (desde/hasta, cajero, producto) se aplica a todos los
+ * bloques que lo admiten. Cada bloque tiene su propio archivo de salida.
+ * Solo accesible para el perfil ADMIN (lo controla AuthFilter).
  */
 @WebServlet(name = "ExportarPDFServlet", urlPatterns = {"/reportes/pdf"})
 public class ExportarPDFServlet extends HttpServlet {
 
     private final VentaController ventaController = new VentaController();
+    private final ProductoController productoController = new ProductoController();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
 
+        String bloque = valor(req.getParameter("bloque"), "ventas");
         String desde = valor(req.getParameter("desde"), LocalDate.now().minusDays(30).toString());
         String hasta = valor(req.getParameter("hasta"), LocalDate.now().toString());
         int idCajero = entero(req.getParameter("cajero"));
         int idProducto = entero(req.getParameter("producto"));
 
-        ArrayList<VentaDTO> ventas = ventaController.listarConFiltros(desde, hasta, idCajero, idProducto);
+        switch (bloque) {
+            case "indicadores" -> exportarIndicadores(desde, hasta, idCajero, idProducto, resp);
+            case "maxminpromedio" -> exportarMaxMinPromedio(desde, hasta, resp);
+            case "eliminados" -> exportarEliminados(resp);
+            case "ingresos" -> exportarIngresos(desde, hasta, resp);
+            case "ventas" -> exportarVentas(desde, hasta, idCajero, idProducto, resp);
+            default -> resp.sendError(HttpServletResponse.SC_BAD_REQUEST, "Bloque de reporte no valido: " + bloque);
+        }
+    }
 
-        // Indicadores (misma logica que ReportesServlet).
+    /* ------------------------------------------------------------------ */
+    /*  Exportadores por bloque                                           */
+    /* ------------------------------------------------------------------ */
+
+    private void exportarIndicadores(String desde, String hasta, int idCajero, int idProducto,
+                                     HttpServletResponse resp) throws IOException {
+        ArrayList<VentaDTO> ventas = ventaController.listarConFiltros(desde, hasta, idCajero, idProducto);
         double tprv = tiempoPromedio(ventas);
         double porcErr = porcentajeErrores(ventas);
         double tpv = ticketPromedio(ventas);
         double porcOk = porcentajeCorrectas(ventas);
-
-        double[] stats = ventaController.maxMinPromedio(desde, hasta);
-        double[] iu = ventaController.ingresosUtilidad(desde, hasta);
-
-        // OpenPDF: genera el PDF y lo escribe directo en la respuesta.
-        ReportePDF.generarReporteIndicadores(ventas, desde, hasta, stats, iu,
-                tprv, porcErr, tpv, porcOk, resp);
+        ReportePDF.generarIndicadores(tprv, porcErr, tpv, porcOk, resp);
     }
 
-    /** Devuelve el valor o un valor por defecto si viene vacio. */
+    private void exportarMaxMinPromedio(String desde, String hasta, HttpServletResponse resp)
+            throws IOException {
+        double[] stats = ventaController.maxMinPromedio(desde, hasta);
+        ReportePDF.generarMaxMinPromedio(stats, resp);
+    }
+
+    private void exportarEliminados(HttpServletResponse resp) throws IOException {
+        ArrayList<Producto> inactivos = productoController.listarInactivos();
+        ReportePDF.generarEliminados(inactivos, resp);
+    }
+
+    private void exportarIngresos(String desde, String hasta, HttpServletResponse resp)
+            throws IOException {
+        double[] iu = ventaController.ingresosUtilidad(desde, hasta);
+        ReportePDF.generarIngresos(iu, resp);
+    }
+
+    private void exportarVentas(String desde, String hasta, int idCajero, int idProducto,
+                                HttpServletResponse resp) throws IOException {
+        ArrayList<VentaDTO> ventas = ventaController.listarConFiltros(desde, hasta, idCajero, idProducto);
+        ReportePDF.generarVentas(ventas, desde, hasta, resp);
+    }
+
+    /* ------------------------------------------------------------------ */
+    /*  Utilidades                                                        */
+    /* ------------------------------------------------------------------ */
+
     private String valor(String v, String porDefecto) {
         return (v == null || v.isBlank()) ? porDefecto : v.trim();
     }
 
-    /** Convierte un parametro a int (0 si falta o no es numero). */
     private int entero(String v) {
         try {
             return Integer.parseInt(v);
@@ -65,8 +103,6 @@ public class ExportarPDFServlet extends HttpServlet {
         }
     }
 
-    /** TPRV (seg) = promedio de (hora_fin - hora_inicio) sobre las ventas
-     *  que tienen ambas marcas. */
     private double tiempoPromedio(ArrayList<VentaDTO> ventas) {
         long suma = 0;
         int n = 0;
@@ -80,7 +116,6 @@ public class ExportarPDFServlet extends HttpServlet {
         return (n == 0) ? 0 : ((double) suma) / n;
     }
 
-    /** %ERR = (anuladas + corregidas) / total * 100. */
     private double porcentajeErrores(ArrayList<VentaDTO> ventas) {
         if (ventas.isEmpty()) {
             return 0;
@@ -94,7 +129,6 @@ public class ExportarPDFServlet extends HttpServlet {
         return (malas * 100.0) / ventas.size();
     }
 
-    /** TPV (S/) = suma de totales / numero de ventas. */
     private double ticketPromedio(ArrayList<VentaDTO> ventas) {
         if (ventas.isEmpty()) {
             return 0;
@@ -106,7 +140,6 @@ public class ExportarPDFServlet extends HttpServlet {
         return suma / ventas.size();
     }
 
-    /** %OK = ventas completas (con detalle) / total * 100. */
     private double porcentajeCorrectas(ArrayList<VentaDTO> ventas) {
         if (ventas.isEmpty()) {
             return 0;
@@ -121,7 +154,6 @@ public class ExportarPDFServlet extends HttpServlet {
         return (buenas * 100.0) / ventas.size();
     }
 
-    /** Segundos entre dos marcas "yyyy-MM-dd HH:mm:ss" (null si no parsean). */
     private Long segundosEntre(String inicio, String fin) {
         try {
             java.time.format.DateTimeFormatter f = java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");

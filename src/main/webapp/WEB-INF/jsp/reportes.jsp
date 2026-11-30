@@ -8,32 +8,80 @@
 
 <h1 class="titulo-pagina">Reportes de ventas</h1>
 
-<!-- Tarjetas de indicadores (TPRV, %ERR, TPV, %OK) sobre el filtro actual. -->
-<section class="parrilla-menu" aria-label="Indicadores">
-    <div class="tarjeta">
-        <h2>Tiempo promedio (TPRV)</h2>
-        <p class="total-facturacion">${tprv} seg/venta</p>
+<!-- Filtros aplicados a todos los bloques y a cada exportacion PDF. -->
+<section class="tarjeta tarjeta-filtros">
+    <h2>Filtros</h2>
+    <form action="${pageContext.request.contextPath}/reportes" method="get" class="formulario formulario-filtros">
+        <div class="campo">
+            <label for="desde">Desde</label>
+            <input type="date" id="desde" name="desde" value="${desde}">
+        </div>
+        <div class="campo">
+            <label for="hasta">Hasta</label>
+            <input type="date" id="hasta" name="hasta" value="${hasta}">
+        </div>
+        <div class="campo">
+            <label for="cajero">Cajero</label>
+            <select id="cajero" name="cajero">
+                <option value="0">Todos</option>
+                <c:forEach var="u" items="${cajeros}">
+                    <option value="${u.idusuario}" <c:if test="${u.idusuario == idCajero}">selected</c:if>>
+                        <c:out value="${u.nombre}"/>
+                    </option>
+                </c:forEach>
+            </select>
+        </div>
+        <div class="campo">
+            <label for="producto">Producto</label>
+            <select id="producto" name="producto">
+                <option value="0">Todos</option>
+                <c:forEach var="p" items="${productos}">
+                    <option value="${p.idProducto}" <c:if test="${p.idProducto == idProducto}">selected</c:if>>
+                        <c:out value="${p.nombre}"/>
+                    </option>
+                </c:forEach>
+            </select>
+        </div>
+        <div class="grupo-botones">
+            <button type="submit" class="btn btn-primario">Filtrar</button>
+        </div>
+    </form>
+    <p class="ayuda-campo">
+        El filtro de fechas, cajero y producto se aplica a todos los bloques de abajo y a cada exportacion PDF individual.
+    </p>
+</section>
+
+<!-- ================= 1) INDICADORES (4 tarjetas arriba) ================= -->
+<section class="indicadores-grid" aria-label="Indicadores">
+    <div class="tarjeta tarjeta-indicador">
+        <h3>Tiempo promedio (TPRV)</h3>
+        <p class="valor-grande">${tprv} seg/venta</p>
     </div>
-    <div class="tarjeta">
-        <h2>Errores (%ERR)</h2>
-        <p class="total-facturacion">${porcErr} %</p>
+    <div class="tarjeta tarjeta-indicador">
+        <h3>Errores (%ERR)</h3>
+        <p class="valor-grande">${porcErr} %</p>
     </div>
-    <div class="tarjeta">
-        <h2>Ticket promedio (TPV)</h2>
-        <p class="total-facturacion">${sol:moneda(tpv)}</p>
+    <div class="tarjeta tarjeta-indicador">
+        <h3>Ticket promedio (TPV)</h3>
+        <p class="valor-grande">${sol:moneda(tpv)}</p>
     </div>
-    <div class="tarjeta">
-        <h2>Ventas correctas (%OK)</h2>
-        <p class="total-facturacion">${porcOk} %</p>
+    <div class="tarjeta tarjeta-indicador">
+        <h3>Ventas correctas (%OK)</h3>
+        <p class="valor-grande">${porcOk} %</p>
     </div>
 </section>
 
-<!-- REPORTES DE LA PLANTILLA (recuadro):
-     maximo/minimo/promedio, ingresos/utilidad/stock y registros eliminados. -->
-<section class="parrilla-menu" aria-label="Reportes solicitados">
-    <div class="tarjeta">
-        <h2>Maximo, minimo y promedio</h2>
-        <table class="tabla">
+<!-- ================= 2) RESUMEN (2 tarjetas achatadas) ================= -->
+<section class="parrilla-resumen" aria-label="Resumen del periodo">
+    <div class="tarjeta tarjeta-resumen">
+        <div class="cabecera-bloque">
+            <span class="titulo-bloque">Maximo, minimo y promedio</span>
+            <a class="btn btn-secundario btn-pequeno btn-pdf"
+               href="${pageContext.request.contextPath}/reportes/pdf?bloque=maxminpromedio&amp;desde=${desde}&amp;hasta=${hasta}&amp;cajero=${idCajero}&amp;producto=${idProducto}">
+                Exportar a PDF
+            </a>
+        </div>
+        <table class="tabla tabla-resumen">
             <tbody>
                 <tr><td>Venta maxima</td><td class="texto-derecha monto">${sol:moneda(maxVenta)}</td></tr>
                 <tr><td>Venta minima</td><td class="texto-derecha monto">${sol:moneda(minVenta)}</td></tr>
@@ -42,9 +90,16 @@
         </table>
         <p class="ayuda-campo">Calculado con MAX, MIN y AVG de SQL sobre la columna total.</p>
     </div>
-    <div class="tarjeta">
-        <h2>Ingresos, utilidad y unidades</h2>
-        <table class="tabla">
+
+    <div class="tarjeta tarjeta-resumen">
+        <div class="cabecera-bloque">
+            <span class="titulo-bloque">Ingresos, utilidad y unidades</span>
+            <a class="btn btn-secundario btn-pequeno btn-pdf"
+               href="${pageContext.request.contextPath}/reportes/pdf?bloque=ingresos&amp;desde=${desde}&amp;hasta=${hasta}&amp;cajero=${idCajero}&amp;producto=${idProducto}">
+                Exportar a PDF
+            </a>
+        </div>
+        <table class="tabla tabla-resumen">
             <tbody>
                 <tr><td>Ingresos del periodo</td><td class="texto-derecha monto">${sol:moneda(ingresos)}</td></tr>
                 <tr><td>Utilidad (precio - costo)</td><td class="texto-derecha monto">${sol:moneda(utilidad)}</td></tr>
@@ -55,9 +110,15 @@
     </div>
 </section>
 
-<!-- REPORTE DE REGISTROS ELIMINADOS (eliminacion logica: activo = 0) -->
-<section class="tarjeta">
-    <h2>Registros eliminados (eliminacion logica)</h2>
+<!-- ================= 3) REGISTROS ELIMINADOS ================= -->
+<section class="tarjeta tarjeta-bloque">
+    <div class="cabecera-bloque">
+        <span class="titulo-bloque">Registros eliminados (eliminacion logica)</span>
+        <a class="btn btn-secundario btn-pequeno btn-pdf"
+           href="${pageContext.request.contextPath}/reportes/pdf?bloque=eliminados&amp;cajero=${idCajero}&amp;producto=${idProducto}">
+            Exportar a PDF
+        </a>
+    </div>
     <div class="envoltorio-tabla">
         <table class="tabla">
             <thead>
@@ -96,57 +157,16 @@
     <p class="ayuda-campo">Estos registros NO se borraron: tienen activo = 0 (UPDATE).</p>
 </section>
 
-<!-- VISTA REPORTES: filtros por fecha, cajero y producto. -->
-<section class="panel-lateral">
-    <div class="tarjeta">
-        <h2>Filtros</h2>
-        <form action="${pageContext.request.contextPath}/reportes" method="get" class="formulario">
-            <div class="campo">
-                <label for="desde">Desde</label>
-                <input type="date" id="desde" name="desde" value="${desde}">
-            </div>
-            <div class="campo">
-                <label for="hasta">Hasta</label>
-                <input type="date" id="hasta" name="hasta" value="${hasta}">
-            </div>
-            <div class="campo">
-                <label for="cajero">Cajero</label>
-                <select id="cajero" name="cajero">
-                    <option value="0">Todos</option>
-                    <c:forEach var="u" items="${cajeros}">
-                        <option value="${u.idusuario}" <c:if test="${u.idusuario == idCajero}">selected</c:if>>
-                            <c:out value="${u.nombre}"/>
-                        </option>
-                    </c:forEach>
-                </select>
-            </div>
-            <div class="campo">
-                <label for="producto">Producto</label>
-                <select id="producto" name="producto">
-                    <option value="0">Todos</option>
-                    <c:forEach var="p" items="${productos}">
-                        <option value="${p.idProducto}" <c:if test="${p.idProducto == idProducto}">selected</c:if>>
-                            <c:out value="${p.nombre}"/>
-                        </option>
-                    </c:forEach>
-                </select>
-            </div>
-            <div class="grupo-botones">
-                <button type="submit" class="btn btn-primario">Filtrar</button>
-                <!-- Apache POI: descarga el mismo reporte en Excel (.xlsx) -->
-                <a class="btn btn-secundario"
-                   href="${pageContext.request.contextPath}/reportes/excel?desde=${desde}&amp;hasta=${hasta}&amp;cajero=${idCajero}&amp;producto=${idProducto}">
-                    Exportar a Excel (POI)
-                </a>
-                <!-- OpenPDF: descarga el reporte de indicadores en PDF -->
-                <a class="btn btn-secundario"
-                   href="${pageContext.request.contextPath}/reportes/pdf?desde=${desde}&amp;hasta=${hasta}&amp;cajero=${idCajero}&amp;producto=${idProducto}">
-                    Exportar a PDF
-                </a>
-            </div>
-        </form>
-
-        <h2>Ventas (${ventas.size()} resultados)</h2>
+<!-- ================= 4) VENTAS DEL PERIODO + DETALLE ================= -->
+<section class="panel-lateral panel-lateral-ancho">
+    <div class="tarjeta tarjeta-bloque">
+        <div class="cabecera-bloque">
+            <span class="titulo-bloque">Ventas del periodo (${ventas.size()} resultados)</span>
+            <a class="btn btn-secundario btn-pequeno btn-pdf"
+               href="${pageContext.request.contextPath}/reportes/pdf?bloque=ventas&amp;desde=${desde}&amp;hasta=${hasta}&amp;cajero=${idCajero}&amp;producto=${idProducto}">
+                Exportar a PDF
+            </a>
+        </div>
         <div class="envoltorio-tabla">
             <table class="tabla">
                 <thead>
@@ -170,7 +190,7 @@
                             <td><c:out value="${v.estado}"/></td>
                             <td class="texto-derecha monto">${sol:moneda(v.total)}</td>
                             <td>
-                                <div class="grupo-botones">
+                                <div class="grupo-botones grupo-botones-compacto">
                                     <a class="btn btn-secundario btn-pequeno"
                                        href="${pageContext.request.contextPath}/reportes?ver=${v.idVenta}&desde=${desde}&hasta=${hasta}&cajero=${idCajero}&producto=${idProducto}">Ver detalle</a>
                                     <c:if test="${v.estado == 'VIGENTE'}">
@@ -181,30 +201,32 @@
                                             <button type="submit" class="btn btn-peligro btn-pequeno">Anular</button>
                                         </form>
                                     </c:if>
+                                    <a class="btn btn-secundario btn-pequeno"
+                                       href="${pageContext.request.contextPath}/comprobante?id=${v.idVenta}">PDF boleta</a>
                                 </div>
                             </td>
                         </tr>
                     </c:forEach>
                     <c:if test="${empty ventas}">
-                        <tr>
-                            <td colspan="7">No hay ventas para este filtro.</td>
-                        </tr>
+                        <tr><td colspan="7">No hay ventas para este filtro.</td></tr>
                     </c:if>
                 </tbody>
             </table>
         </div>
     </div>
 
-    <div class="tarjeta">
-        <h2>Detalle de la venta</h2>
+    <div class="tarjeta tarjeta-bloque">
+        <div class="cabecera-bloque">
+            <span class="titulo-bloque">Detalle de la venta</span>
+        </div>
         <c:choose>
             <c:when test="${detalle != null}">
-                <p><strong>VENTA N° ${detalle.idVenta}</strong> · ${detalle.fecha}</p>
-                <p>Cliente: <c:out value="${detalle.nombreCliente}"/> (${detalle.dniCliente})</p>
-                <p>Estado: <c:out value="${detalle.estado}"/> · Pago: <c:out value="${detalle.metodoPago}"/></p>
+                <p class="detalle-titulo">VENTA N° ${detalle.idVenta} · ${detalle.fecha}</p>
+                <p class="detalle-dato">Cliente: <c:out value="${detalle.nombreCliente}"/> (DNI ${detalle.dniCliente})</p>
+                <p class="detalle-dato">Estado: <c:out value="${detalle.estado}"/> · Pago: <c:out value="${detalle.metodoPago}"/></p>
 
                 <div class="envoltorio-tabla">
-                    <table class="tabla">
+                    <table class="tabla tabla-detalle">
                         <thead>
                             <tr>
                                 <th>Producto</th>
@@ -225,16 +247,20 @@
                         </tbody>
                     </table>
                 </div>
-                <p class="total-facturacion">
-                    Descuento: ${sol:moneda(detalle.descuento)} ·
-                    TOTAL: ${sol:moneda(detalle.total)}
-                </p>
-                <a href="${pageContext.request.contextPath}/comprobante?id=${detalle.idVenta}" class="btn btn-secundario">
-                    Descargar PDF
-                </a>
+
+                <div class="detalle-totales">
+                    <span>Descuento: <strong>${sol:moneda(detalle.descuento)}</strong></span>
+                    <span class="detalle-total-final">TOTAL: ${sol:moneda(detalle.total)}</span>
+                </div>
+
+                <div class="grupo-botones">
+                    <a href="${pageContext.request.contextPath}/comprobante?id=${detalle.idVenta}" class="btn btn-primario btn-pequeno">
+                        Descargar PDF de la boleta
+                    </a>
+                </div>
             </c:when>
             <c:otherwise>
-                <p class="ayuda-campo">Seleccione una venta de la lista para ver su detalle.</p>
+                <p class="ayuda-campo">Seleccione una venta de la lista con "Ver detalle" para ver aca sus productos, totales y descargar la boleta.</p>
             </c:otherwise>
         </c:choose>
     </div>

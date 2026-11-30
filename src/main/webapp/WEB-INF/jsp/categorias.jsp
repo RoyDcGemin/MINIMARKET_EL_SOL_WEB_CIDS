@@ -9,8 +9,10 @@
 
 <!-- VISTA NUEVA: las categorias no tenian pantalla en el proyecto de escritorio. -->
 <section class="panel-lateral">
-    <div class="tarjeta">
-        <h2>Lista de categorias</h2>
+    <div class="tarjeta tarjeta-bloque">
+        <div class="cabecera-bloque">
+            <span class="titulo-bloque">Lista de categorias</span>
+        </div>
         <div class="envoltorio-tabla">
             <table class="tabla">
                 <thead>
@@ -26,7 +28,7 @@
                             <td>${cat.idCategoria}</td>
                             <td><c:out value="${cat.descripcion}"/></td>
                             <td>
-                                <div class="grupo-botones">
+                                <div class="grupo-botones grupo-botones-compacto">
                                     <!-- Datos en data-* escapados (sin EL dentro de onclick) -->
                                     <button type="button" class="btn btn-secundario btn-pequeno btn-editar-categoria"
                                             data-id="${cat.idCategoria}"
@@ -53,8 +55,10 @@
         </div>
     </div>
 
-    <div class="tarjeta">
-        <h2 id="titulo-formulario">Nueva categoria</h2>
+    <div class="tarjeta tarjeta-bloque">
+        <div class="cabecera-bloque">
+            <span class="titulo-bloque" id="titulo-formulario">Nueva categoria</span>
+        </div>
         <form action="${pageContext.request.contextPath}/categorias" method="post" class="formulario" id="formulario-categoria">
             <input type="hidden" name="accion" id="accion" value="agregar">
             <input type="hidden" name="id" id="id">

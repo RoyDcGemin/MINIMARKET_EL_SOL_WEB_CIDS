@@ -9,7 +9,7 @@
 <h1 class="titulo-pagina">Cierre de caja</h1>
 
 <!-- VISTA CIERRE (RF06): totales del turno. Solo cuentan VIGENTES. -->
-<section class="tarjeta">
+<section class="tarjeta tarjeta-filtros">
     <form action="${pageContext.request.contextPath}/cierre" method="get" class="formulario">
         <div class="campo">
             <label for="fecha">Fecha del turno</label>
@@ -21,18 +21,18 @@
     </form>
 </section>
 
-<section class="parrilla-menu" aria-label="Resumen del dia">
-    <div class="tarjeta">
-        <h2>Total vendido (${fecha})</h2>
-        <p class="total-facturacion">${sol:moneda(total)}</p>
+<section class="indicadores-grid" aria-label="Resumen del dia">
+    <div class="tarjeta tarjeta-indicador">
+        <h3>Total vendido (${fecha})</h3>
+        <p class="valor-grande">${sol:moneda(total)}</p>
     </div>
-    <div class="tarjeta">
-        <h2>Transacciones</h2>
-        <p class="total-facturacion">${n}</p>
+    <div class="tarjeta tarjeta-indicador">
+        <h3>Transacciones</h3>
+        <p class="valor-grande">${n}</p>
     </div>
-    <div class="tarjeta">
-        <h2>Ticket promedio</h2>
-        <p class="total-facturacion">${sol:moneda(ticket)}</p>
+    <div class="tarjeta tarjeta-indicador">
+        <h3>Ticket promedio</h3>
+        <p class="valor-grande">${sol:moneda(ticket)}</p>
     </div>
 </section>
 

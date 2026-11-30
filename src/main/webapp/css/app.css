@@ -66,7 +66,7 @@ img {
 .contenido {
     max-width: 1180px;
     margin: 0 auto;
-    padding: 2rem 1.5rem;
+    padding: 1.75rem 1.5rem;
 }
 
 a {
@@ -165,7 +165,7 @@ a:hover {
     border: 1px solid var(--color-borde);
     border-radius: var(--radio-grande);
     box-shadow: var(--sombra-suave);
-    padding: 1.5rem;
+    padding: 1.35rem;
 }
 
 .tarjeta-bienvenida {
@@ -176,7 +176,7 @@ a:hover {
 }
 
 .titulo-pagina {
-    margin: 0 0 .6rem;
+    margin: 0 0 1rem;
     color: var(--color-primario);
     font-size: 1.75rem;
     font-weight: 700;
@@ -290,7 +290,7 @@ a:hover {
    ------------------------------------------------------------------------- */
 .formulario {
     display: grid;
-    gap: 1.1rem;
+    gap: 0.95rem;
     max-width: 520px;
     width: 100%;
 }
@@ -416,7 +416,7 @@ a:hover {
     display: inline-block;
     border: none;
     border-radius: var(--radio-borde);
-    padding: .62rem 1.15rem;
+    padding: .58rem 1.05rem;
     font-size: .95rem;
     font-weight: 600;
     font-family: inherit;
@@ -723,3 +723,195 @@ a:hover {
     border-radius: 8px;
     font-size: 0.9rem;
 }
+
+
+/* -------------------------------------------------------------------------
+   13) REPORTES - LAYOUT DE BLOQUES Y ESTILOS MEJORADOS
+   ------------------------------------------------------------------------- */
+
+/* Filtros: tarjeta compacta con formulario en filas. */
+.tarjeta-filtros {
+    margin-bottom: 1.25rem;
+}
+
+.formulario-filtros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.9rem;
+    align-items: end;
+    max-width: none;
+}
+
+/* Indicadores: tarjetas iguales en fila (se adapta a 3 o 4 segun el ancho). */
+.indicadores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.tarjeta-indicador {
+    background: #ffffff;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    box-shadow: var(--sombra-suave);
+    padding: 1rem 0.75rem;
+    text-align: center;
+}
+
+.tarjeta-indicador h3 {
+    margin: 0 0 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-texto-suave);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.valor-grande {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color-primario);
+}
+
+/* Resumen: 2 tarjetas achatadas lado a lado. */
+.parrilla-resumen {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.tarjeta-resumen {
+    background: #ffffff;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    box-shadow: var(--sombra-suave);
+    padding: 0.85rem 1rem;
+}
+
+.tabla-resumen {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.tabla-resumen tbody td {
+    padding: 0.35rem 0.5rem;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.9rem;
+}
+
+.tabla-resumen tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Bloques con cabecera (titulo + boton PDF a la derecha). */
+.tarjeta-bloque {
+    margin-bottom: 1.25rem;
+}
+
+.cabecera-bloque {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.titulo-bloque {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-primario);
+    margin: 0;
+}
+
+.btn-pdf {
+    margin-left: auto;
+}
+
+/* Botones compactos dentro de tablas. */
+.grupo-botones-compacto .btn {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+}
+
+/* Formulario en 2 columnas para fichas largas (productos). */
+.formulario-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: none;
+}
+
+.formulario-grid-ancho {
+    grid-column: 1 / -1;
+}
+
+.tarjeta-angosta {
+    max-width: 560px;
+}
+
+/* Titulos de seccion dentro de tarjetas (panel lateral). */
+.panel-lateral .tarjeta h2 {
+    margin: 1.25rem 0 0.85rem;
+    color: var(--color-primario);
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+}
+
+.panel-lateral .tarjeta h2:first-child {
+    margin-top: 0;
+}
+
+/* Panel lateral con proporcion 2:1 (tabla ancha + formulario). */
+@media (min-width: 860px) {
+    .panel-lateral.panel-lateral-ancho {
+        grid-template-columns: 1.8fr 1fr;
+    }
+}
+
+/* Separacion entre formularios y la tabla que sigue debajo. */
+.formulario + .envoltorio-tabla,
+.grupo-botones + .envoltorio-tabla {
+    margin-top: 1.25rem;
+}
+
+/* Detalle de la venta (panel derecho de reportes). */
+.detalle-titulo {
+    font-weight: 700;
+    color: var(--color-primario);
+    font-size: 0.98rem;
+    margin: 0 0 0.5rem;
+}
+
+.detalle-dato {
+    margin: 0 0 0.35rem;
+    font-size: 0.92rem;
+    color: var(--color-texto-suave);
+}
+
+.detalle-totales {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--color-borde);
+}
+
+.detalle-total-final {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-primario);
+}
+
+.tabla-detalle {
+    font-size: 0.88rem;
+}
+
+/* Ajuste: parrilla-menu usada por indicadores deja de usarse; se usa indicadores-grid. */
