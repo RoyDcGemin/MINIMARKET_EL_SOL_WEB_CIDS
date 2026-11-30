@@ -1,0 +1,14 @@
+# ============================================================================
+#  crontab.txt - Equivalente Linux de las tareas programadas
+#  Documentado para portabilidad del despliegue (servidor Linux).
+#  Instalar con:  crontab -e   y pegar las lineas de abajo.
+# ============================================================================
+
+# Backup diario de la base de datos a las 23:00
+0 23 * * * /opt/elsol/mantenimiento/backup_bd.sh >> /opt/elsol/mantenimiento/cron.log 2>&1
+
+# Purga semanal de logs (domingos 23:30)
+30 23 * * 0 /opt/elsol/mantenimiento/purgar_logs.sh >> /opt/elsol/mantenimiento/cron.log 2>&1
+
+# Verificacion de salud cada 15 minutos
+*/15 * * * * /opt/elsol/mantenimiento/verificar_servicios.sh >> /opt/elsol/mantenimiento/salud.log 2>&1

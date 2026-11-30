@@ -2,3 +2,10 @@
 .idea/
 *.iml
 *.war
+
+# Respaldos de base de datos: nunca se versionan (contienen hashes de claves)
+backups/
+mantenimiento/*.log
+
+# Cache local de herramientas
+.atl/
