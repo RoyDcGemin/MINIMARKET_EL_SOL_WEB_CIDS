@@ -12,10 +12,37 @@ function confirmarEliminacion(formulario, mensaje) {
 }
 
 /**
+ * Alterna la visibilidad de un campo de contrasena.
+ * El boton lleva data-objetivo con el id del input y aria-pressed para el
+ * estado. Se usa en login, registro y cambio de contrasena.
+ */
+function inicializarVerClave() {
+    var botones = document.querySelectorAll(".btn-ver-clave");
+    botones.forEach(function (boton) {
+        boton.addEventListener("click", function () {
+            var entrada = document.getElementById(boton.getAttribute("data-objetivo"));
+            if (!entrada) {
+                return;
+            }
+            var visible = entrada.type === "text";
+            entrada.type = visible ? "password" : "text";
+            boton.setAttribute("aria-pressed", visible ? "false" : "true");
+            boton.textContent = visible ? "Ver" : "Ocultar";
+            var etiqueta = (visible ? "Mostrar " : "Ocultar ") + (boton.getAttribute("data-etiqueta") || "contrasena");
+            boton.setAttribute("aria-label", etiqueta);
+            boton.setAttribute("title", etiqueta);
+            entrada.focus();
+        });
+    });
+}
+
+/**
  * Oculta automaticamente los mensajes flash de exito despues de unos segundos
  * para no entorpecer la lectura de la pagina.
  */
 document.addEventListener("DOMContentLoaded", function () {
+    inicializarVerClave();
+
     var mensajes = document.querySelectorAll(".mensaje-exito");
     mensajes.forEach(function (mjs) {
         setTimeout(function () {

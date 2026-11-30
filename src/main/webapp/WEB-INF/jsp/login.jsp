@@ -33,8 +33,14 @@
 
         <div class="campo">
             <label for="clave">Contrasena</label>
-            <input type="password" id="clave" name="clave" required
-                   placeholder="Su contrasena">
+            <div class="campo-clave">
+                <input type="password" id="clave" name="clave" required
+                       placeholder="Su contrasena">
+                <button type="button" class="btn-ver-clave" data-objetivo="clave"
+                        data-etiqueta="contrasena"
+                        aria-pressed="false" aria-label="Mostrar contrasena"
+                        title="Mostrar contrasena">Ver</button>
+            </div>
         </div>
 
         <button type="submit" class="btn btn-primario btn-ancho">Iniciar sesion</button>
@@ -44,8 +50,6 @@
     <p class="nota-login">
         No tiene cuenta? <a href="${pageContext.request.contextPath}/registro">Crear cuenta</a>
     </p>
-
-    <p class="nota-login">Acceso de prueba: <strong>admin</strong> / <strong>Admin#2026</strong> · cajero <strong>cajero</strong> / <strong>Cajero2026!</strong></p>
 </main>
 
 <script src="${pageContext.request.contextPath}/js/app.js"></script>

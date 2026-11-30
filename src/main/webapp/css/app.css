@@ -12,26 +12,31 @@
    1) VARIABLES GENERALES (colores, radios, sombras, fuente)
    ------------------------------------------------------------------------- */
 :root {
-    /* Colores principales */
-    --color-primario:       #234e70;   /* azul principal de la marca */
-    --color-primario-oscuro: #1a3b57;  /* version oscura (hover, cabecera) */
-    --color-fondo:          #f4f6f9;   /* fondo general de la pagina */
-    --color-tarjeta:        #ffffff;   /* fondo de tarjetas y tablas */
-    --color-texto:          #2c3e50;   /* texto principal */
-    --color-texto-suave:    #6b7785;   /* texto secundario */
-    --color-borde:          #d5dbe3;   /* bordes de tablas y campos */
+    /* Colores principales (misma gama azul, un punto mas profunda) */
+    --color-primario:        #1f4e79;   /* azul principal de la marca */
+    --color-primario-oscuro: #163a5c;   /* version oscura (hover, cabecera) */
+    --color-primario-claro:  #2d6a9f;   /* version clara (acentos, bordes) */
+    --color-fondo:           #f2f5f9;   /* fondo general de la pagina */
+    --color-tarjeta:         #ffffff;   /* fondo de tarjetas y tablas */
+    --color-texto:           #1e2d3d;   /* texto principal */
+    --color-texto-suave:     #5d6b7a;   /* texto secundario */
+    --color-borde:           #dbe2ea;   /* bordes de tablas y campos */
+    --color-borde-fuerte:    #c3cedb;   /* bordes en hover o enfasis */
 
     /* Colores de estado */
-    --color-exito:          #2e7d32;   /* operaciones correctas */
-    --color-peligro:        #c0392b;   /* borrar, errores graves */
-    --color-info:           #2979ff;   /* informacion / enlaces */
+    --color-exito:           #2e7d32;   /* operaciones correctas */
+    --color-peligro:         #c0392b;   /* borrar, errores graves */
+    --color-info:            #2979ff;   /* informacion / enlaces */
 
-    /* Radios y sombras */
-    --radio-borde: 8px;
-    --sombra-suave: 0 1px 3px rgba(0, 0, 0, .12);
+    /* Radios, sombras y transiciones */
+    --radio-borde: 10px;
+    --radio-grande: 14px;
+    --sombra-suave: 0 1px 2px rgba(15, 35, 60, .06), 0 4px 12px rgba(15, 35, 60, .05);
+    --sombra-media: 0 8px 24px rgba(15, 35, 60, .12);
+    --transicion: .16s ease;
 
     /* Fuente */
-    --fuente-sistema: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    --fuente-sistema: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
 }
 
 
@@ -47,7 +52,11 @@ body {
     font-family: var(--fuente-sistema);
     background: var(--color-fondo);
     color: var(--color-texto);
-    line-height: 1.5;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
 }
 
 img {
@@ -55,9 +64,17 @@ img {
 }
 
 .contenido {
-    max-width: 1100px;
+    max-width: 1180px;
     margin: 0 auto;
-    padding: 1.5rem;
+    padding: 2rem 1.5rem;
+}
+
+a {
+    color: var(--color-primario-claro);
+}
+
+a:hover {
+    color: var(--color-primario);
 }
 
 
@@ -65,15 +82,16 @@ img {
    3) CABECERA Y NAVEGACION
    ------------------------------------------------------------------------- */
 .cabecera {
-    background: var(--color-primario);
+    background: linear-gradient(100deg, var(--color-primario), var(--color-primario-oscuro));
     color: #ffffff;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .2);
+    box-shadow: 0 2px 10px rgba(15, 35, 60, .18);
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
 }
 
 .cabecera-contenido {
-    max-width: 1200px;
+    max-width: 1240px;
     margin: 0 auto;
-    padding: .75rem 1.5rem;
+    padding: .85rem 1.5rem;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -83,17 +101,20 @@ img {
 .marca {
     display: flex;
     align-items: center;
-    gap: .5rem;
+    gap: .6rem;
     color: #ffffff;
     text-decoration: none;
-    font-weight: bold;
-    font-size: 1.1rem;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -.01em;
 }
 
 .marca-icono {
     width: 2rem;
     height: 2rem;
     border-radius: 50%;
+    background: rgba(255, 255, 255, .9);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, .25);
 }
 
 .navegacion {
@@ -105,15 +126,18 @@ img {
 .enlace-nav {
     color: #e6edf5;
     text-decoration: none;
-    padding: .4rem .7rem;
-    border-radius: var(--radio-borde);
-    font-size: .95rem;
+    padding: .45rem .8rem;
+    border-radius: 999px;
+    font-size: .93rem;
+    font-weight: 500;
+    transition: background var(--transicion), color var(--transicion);
 }
 
 .enlace-nav:hover,
 .enlace-nav:focus-visible {
-    background: rgba(255, 255, 255, .15);
+    background: rgba(255, 255, 255, .16);
     color: #ffffff;
+    text-decoration: none;
 }
 
 .usuario-sesion {
@@ -139,50 +163,60 @@ img {
 .tarjeta {
     background: var(--color-tarjeta);
     border: 1px solid var(--color-borde);
-    border-radius: var(--radio-borde);
+    border-radius: var(--radio-grande);
     box-shadow: var(--sombra-suave);
-    padding: 1.25rem;
+    padding: 1.5rem;
 }
 
 .tarjeta-bienvenida {
     text-align: center;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.75rem;
+    background: linear-gradient(180deg, #ffffff, #f7fafd);
+    border-top: 3px solid var(--color-primario-claro);
 }
 
 .titulo-pagina {
-    margin: 0 0 .5rem;
+    margin: 0 0 .6rem;
     color: var(--color-primario);
-    font-size: 1.6rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -.015em;
+    line-height: 1.25;
 }
 
 .parrilla-menu {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.25rem;
 }
 
 .tarjeta-opcion {
     display: block;
     text-decoration: none;
     color: inherit;
-    transition: transform .12s ease, box-shadow .12s ease;
+    padding: 1.4rem;
+    transition: transform var(--transicion), box-shadow var(--transicion), border-color var(--transicion);
 }
 
 .tarjeta-opcion:hover {
     transform: translateY(-3px);
-    box-shadow: 0 6px 14px rgba(0, 0, 0, .15);
+    box-shadow: var(--sombra-media);
+    border-color: var(--color-primario-claro);
+    text-decoration: none;
 }
 
 .icono-opcion {
-    font-size: 2rem;
+    font-size: 2.1rem;
     display: block;
-    margin-bottom: .25rem;
+    margin-bottom: .35rem;
+    line-height: 1;
 }
 
 .tarjeta-opcion h2 {
-    margin: .25rem 0;
+    margin: .3rem 0 .35rem;
     color: var(--color-primario);
     font-size: 1.1rem;
+    letter-spacing: -.01em;
 }
 
 .tarjeta-opcion p {
@@ -198,6 +232,9 @@ img {
 .envoltorio-tabla {
     overflow-x: auto;
     margin-bottom: 1rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-borde);
+    background: var(--color-tarjeta);
 }
 
 .tabla {
@@ -207,17 +244,26 @@ img {
 }
 
 .tabla thead th {
-    background: var(--color-primario);
+    background: linear-gradient(180deg, var(--color-primario), var(--color-primario-oscuro));
     color: #ffffff;
     text-align: left;
-    padding: .6rem .75rem;
-    font-size: .9rem;
+    padding: .7rem .85rem;
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    white-space: nowrap;
 }
 
 .tabla tbody td {
-    padding: .6rem .75rem;
+    padding: .7rem .85rem;
     border-bottom: 1px solid var(--color-borde);
-    font-size: .95rem;
+    font-size: .94rem;
+    vertical-align: middle;
+}
+
+.tabla tbody tr:last-child td {
+    border-bottom: none;
 }
 
 .tabla tbody tr:nth-child(even) {
@@ -244,44 +290,103 @@ img {
    ------------------------------------------------------------------------- */
 .formulario {
     display: grid;
-    gap: 1rem;
-    max-width: 480px;
+    gap: 1.1rem;
+    max-width: 520px;
+    width: 100%;
 }
 
 .campo {
     display: flex;
     flex-direction: column;
-    gap: .3rem;
+    gap: .4rem;
 }
 
 .campo label {
     font-weight: 600;
-    font-size: .92rem;
+    font-size: .9rem;
+    color: var(--color-texto);
+    letter-spacing: .005em;
 }
 
-/* Construimos el selector en espanol: > input es "hijo directo" */
+/* Construimos el selector en espanol: > input es "hijo directo".
+   .campo-clave > input cubre los campos con boton "ver contrasena". */
 .campo > input,
 .campo > select,
-.campo > textarea {
-    padding: .6rem .75rem;
+.campo > textarea,
+.campo-clave > input {
+    padding: .65rem .8rem;
     border: 1px solid var(--color-borde);
     border-radius: var(--radio-borde);
     font-size: 1rem;
     font-family: inherit;
+    color: var(--color-texto);
     background: #ffffff;
+    transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+.campo > input::placeholder,
+.campo > textarea::placeholder,
+.campo-clave > input::placeholder {
+    color: #9aa7b4;
 }
 
 .campo > input:focus,
 .campo > select:focus,
-.campo > textarea:focus {
-    outline: 2px solid var(--color-info);
-    outline-offset: 1px;
-    border-color: var(--color-info);
+.campo > textarea:focus,
+.campo-clave > input:focus {
+    outline: none;
+    border-color: var(--color-primario-claro);
+    box-shadow: 0 0 0 3px rgba(45, 106, 159, .18);
 }
 
-.campo > input[readonly] {
+.campo > input[readonly],
+.campo-clave > input[readonly] {
     background: #eef1f5;
     color: var(--color-texto-suave);
+}
+
+/* Campo de contrasena con boton para mostrar u ocultar el texto */
+.campo-clave {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+}
+
+.campo-clave > input {
+    width: 100%;
+    padding-right: 5.25rem;
+}
+
+.btn-ver-clave {
+    position: absolute;
+    top: 50%;
+    right: .35rem;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--color-primario-claro);
+    font-family: inherit;
+    font-size: .82rem;
+    font-weight: 600;
+    padding: .35rem .55rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background var(--transicion), color var(--transicion);
+}
+
+.btn-ver-clave:hover {
+    background: #eaf1f8;
+    color: var(--color-primario);
+}
+
+.btn-ver-clave:focus-visible {
+    outline: 2px solid var(--color-info);
+    outline-offset: 1px;
+}
+
+.btn-ver-clave[aria-pressed="true"] {
+    color: var(--color-primario);
+    background: #eaf1f8;
 }
 
 .ayuda-campo {
@@ -311,13 +416,14 @@ img {
     display: inline-block;
     border: none;
     border-radius: var(--radio-borde);
-    padding: .6rem 1.1rem;
+    padding: .62rem 1.15rem;
     font-size: .95rem;
+    font-weight: 600;
     font-family: inherit;
     cursor: pointer;
     text-decoration: none;
     text-align: center;
-    transition: background .12s ease, opacity .12s ease;
+    transition: background var(--transicion), box-shadow var(--transicion), transform var(--transicion);
 }
 
 .btn:focus-visible {
@@ -326,12 +432,18 @@ img {
 }
 
 .btn-primario {
-    background: var(--color-primario);
+    background: linear-gradient(180deg, var(--color-primario-claro), var(--color-primario));
     color: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 35, 60, .2);
 }
 
 .btn-primario:hover {
-    background: var(--color-primario-oscuro);
+    background: linear-gradient(180deg, var(--color-primario), var(--color-primario-oscuro));
+    box-shadow: 0 4px 12px rgba(15, 35, 60, .22);
+}
+
+.btn-primario:active {
+    transform: translateY(1px);
 }
 
 .btn-secundario {
@@ -410,17 +522,21 @@ img {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, var(--color-primario), var(--color-primario-oscuro));
-    padding: 1rem;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255, 255, 255, .12), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(255, 255, 255, .08), transparent 40%),
+        linear-gradient(135deg, var(--color-primario), var(--color-primario-oscuro));
+    padding: 1.5rem;
 }
 
 .tarjeta-login {
     background: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
-    padding: 2rem 2.25rem;
+    border: 1px solid rgba(255, 255, 255, .6);
+    border-radius: var(--radio-grande);
+    box-shadow: 0 24px 60px rgba(10, 25, 45, .35);
+    padding: 2.25rem 2.5rem;
     width: 100%;
-    max-width: 380px;
+    max-width: 400px;
     text-align: center;
 }
 
@@ -429,28 +545,41 @@ img {
     height: 5rem;
     border-radius: 50%;
     background: var(--color-fondo);
+    box-shadow: 0 0 0 4px #eaf1f8, 0 6px 18px rgba(15, 35, 60, .12);
 }
 
 .titulo-login {
-    margin: .75rem 0 .25rem;
+    margin: 1rem 0 .3rem;
     color: var(--color-primario);
-    font-size: 1.4rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -.015em;
 }
 
 .subtitulo-login {
-    margin: 0 0 1.25rem;
+    margin: 0 0 1.5rem;
     color: var(--color-texto-suave);
     font-size: .92rem;
 }
 
 .tarjeta-login .formulario {
     text-align: left;
+    max-width: none;
 }
 
 .nota-login {
     margin-top: 1.25rem;
     font-size: .85rem;
     color: var(--color-texto-suave);
+}
+
+.nota-login a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.nota-login a:hover {
+    text-decoration: underline;
 }
 
 
@@ -465,16 +594,19 @@ img {
 
 .panel-lateral .tarjeta h2 {
     margin-top: 0;
+    margin-bottom: .85rem;
     color: var(--color-primario);
     font-size: 1.15rem;
+    letter-spacing: -.01em;
 }
 
 .total-facturacion {
-    font-size: 1.3rem;
+    font-size: 1.45rem;
     font-weight: 700;
     color: var(--color-primario);
     text-align: right;
-    margin: .5rem 0;
+    margin: .75rem 0;
+    font-variant-numeric: tabular-nums;
 }
 
 .detalle-factura {
@@ -483,6 +615,12 @@ img {
     border: 1px solid var(--color-borde);
     border-radius: var(--radio-borde);
     padding: 1rem;
+    line-height: 1.6;
+}
+
+/* Formulario de cambio de contrasena */
+.tarjeta-cambiar-pass {
+    max-width: 640px;
 }
 
 /* Boleta generada despues de facturar */
@@ -513,11 +651,15 @@ img {
    ------------------------------------------------------------------------- */
 .pie-pagina {
     text-align: center;
-    padding: 1rem;
-    margin-top: 2rem;
+    padding: 1.25rem;
+    margin-top: 2.5rem;
     color: var(--color-texto-suave);
     font-size: .85rem;
     border-top: 1px solid var(--color-borde);
+}
+
+.pie-pagina p {
+    margin: 0;
 }
 
 

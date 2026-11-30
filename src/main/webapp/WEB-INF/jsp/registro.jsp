@@ -46,16 +46,28 @@
 
         <div class="campo">
             <label for="clave">Contrasena</label>
-            <input type="password" id="clave" name="clave" required
-                   placeholder="Su contrasena" minlength="8" maxlength="64"
-                   pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,64}"
-                   title="Minimo 8 caracteres, con minuscula, mayuscula, numero y simbolo especial">
+            <div class="campo-clave">
+                <input type="password" id="clave" name="clave" required
+                       placeholder="Su contrasena" minlength="8" maxlength="64"
+                       pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,64}"
+                       title="Minimo 8 caracteres, con minuscula, mayuscula, numero y simbolo especial">
+                <button type="button" class="btn-ver-clave" data-objetivo="clave"
+                        data-etiqueta="contrasena"
+                        aria-pressed="false" aria-label="Mostrar contrasena"
+                        title="Mostrar contrasena">Ver</button>
+            </div>
         </div>
 
         <div class="campo">
             <label for="clave2">Confirmar contrasena</label>
-            <input type="password" id="clave2" name="clave2" required
-                   placeholder="Repita su contrasena" minlength="8" maxlength="64">
+            <div class="campo-clave">
+                <input type="password" id="clave2" name="clave2" required
+                       placeholder="Repita su contrasena" minlength="8" maxlength="64">
+                <button type="button" class="btn-ver-clave" data-objetivo="clave2"
+                        data-etiqueta="confirmacion de contrasena"
+                        aria-pressed="false" aria-label="Mostrar confirmacion de contrasena"
+                        title="Mostrar confirmacion de contrasena">Ver</button>
+            </div>
         </div>
 
         <button type="submit" class="btn btn-primario btn-ancho">Crear cuenta</button>

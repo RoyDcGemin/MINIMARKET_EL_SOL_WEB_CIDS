@@ -11,21 +11,39 @@
           class="formulario" id="formulario-cambiar-pass" novalidate>
         <div class="campo">
             <label for="claveActual">Contrasena actual</label>
-            <input type="password" id="claveActual" name="claveActual" required autocomplete="current-password">
+            <div class="campo-clave">
+                <input type="password" id="claveActual" name="claveActual" required autocomplete="current-password">
+                <button type="button" class="btn-ver-clave" data-objetivo="claveActual"
+                        data-etiqueta="contrasena actual"
+                        aria-pressed="false" aria-label="Mostrar contrasena actual"
+                        title="Mostrar contrasena actual">Ver</button>
+            </div>
         </div>
         <div class="campo">
             <!-- POLITICA DE CONTRASENA: el servidor la repite (PasswordPolicy). -->
             <label for="claveNueva">Nueva contrasena</label>
-            <input type="password" id="claveNueva" name="claveNueva" required autocomplete="new-password"
-                   aria-describedby="ayuda-clave-nueva"
-                   minlength="8" maxlength="64"
-                   pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,64}"
-                   title="Minimo 8 caracteres, con minuscula, mayuscula, numero y simbolo especial">
+            <div class="campo-clave">
+                <input type="password" id="claveNueva" name="claveNueva" required autocomplete="new-password"
+                       aria-describedby="ayuda-clave-nueva"
+                       minlength="8" maxlength="64"
+                       pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,64}"
+                       title="Minimo 8 caracteres, con minuscula, mayuscula, numero y simbolo especial">
+                <button type="button" class="btn-ver-clave" data-objetivo="claveNueva"
+                        data-etiqueta="nueva contrasena"
+                        aria-pressed="false" aria-label="Mostrar nueva contrasena"
+                        title="Mostrar nueva contrasena">Ver</button>
+            </div>
             <span class="ayuda-campo" id="ayuda-clave-nueva">Minimo 8 caracteres, con una minuscula, una mayuscula, un numero y un simbolo especial.</span>
         </div>
         <div class="campo">
             <label for="claveNueva2">Confirmar nueva contrasena</label>
-            <input type="password" id="claveNueva2" name="claveNueva2" required autocomplete="new-password">
+            <div class="campo-clave">
+                <input type="password" id="claveNueva2" name="claveNueva2" required autocomplete="new-password">
+                <button type="button" class="btn-ver-clave" data-objetivo="claveNueva2"
+                        data-etiqueta="confirmacion de la nueva contrasena"
+                        aria-pressed="false" aria-label="Mostrar confirmacion de la nueva contrasena"
+                        title="Mostrar confirmacion de la nueva contrasena">Ver</button>
+            </div>
         </div>
 
         <div class="grupo-botones">
